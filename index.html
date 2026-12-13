@@ -11,6 +11,49 @@
 
   <link rel="stylesheet" type="text/css" href="css/stylesheet.css">
   <style>
+    .publication-lead {
+      display: inline-block;
+      margin: 4px 0 2px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #eef3f8;
+      color: #354b60;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .publication-authors {
+      margin: 3px 0 5px;
+      font-size: 14px;
+    }
+
+    .publication-authors summary {
+      cursor: pointer;
+      color: #354b60;
+    }
+
+    .publication-authors .author-toggle {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .publication-authors .authors-open,
+    .publication-authors[open] .authors-preview {
+      display: none;
+    }
+
+    .publication-authors[open] .authors-open {
+      display: inline;
+    }
+
+    .publication-authors .author-list {
+      margin: 6px 0;
+      padding-left: 10px;
+      border-left: 2px solid #dce5ed;
+      font-size: inherit;
+      line-height: 1.55;
+    }
+
     @keyframes badgePulse {
       0%, 100% { transform: scale(1);    box-shadow: 0 2px 6px rgba(221,36,118,0.45); }
       50%      { transform: scale(1.05); box-shadow: 0 3px 12px rgba(221,36,118,0.75); }
@@ -102,6 +145,47 @@
 
       <table id="publications-table" style="width: 100%; border: 0px; border-spacing: 0px; border-collapse: separate; margin-right: auto; margin-left: auto; ">
         <tbody>
+
+        <tr>
+          <td style="padding: 20px; padding-bottom: 30px; width: 28%; vertical-align: middle">
+            <picture>
+              <source media="(prefers-reduced-motion: no-preference)" srcset="images/embodiverse.gif">
+              <img style="width: 100%; max-width: 100%; border-radius: 6px" src="images/embodiverse.jpg" alt="EmbodiVerse examples of robots performing diverse physical tasks">
+            </picture>
+          </td>
+          <td style="padding: 20px; padding-bottom: 30px; width: 72%; vertical-align: middle">
+            <papertitle>EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments</papertitle><br>
+            <span class="publication-lead">Jiangran Lyu · Project Lead</span>
+            <details class="publication-authors">
+              <summary>
+                <span class="authors-preview">
+                  Chengyang Li<sup>*</sup>, Bai Xu<sup>*</sup>, Chi Su<sup>*</sup>, et al.
+                  <span class="author-toggle">View all 55 authors</span>
+                </span>
+                <span class="authors-open author-toggle">Hide author list</span>
+              </summary>
+              <p class="author-list">
+                Chengyang Li<sup>*</sup>, Bai Xu<sup>*</sup>, Chi Su<sup>*</sup>,
+                Anqi Li, Haowen Sun, Kui Wu, Li Lin, Yiming Shi, Jinshan Ren, Fengrui Tian,
+                Chenhao Li, Maximilian Schmitz, Zhiyang Dou, Zhen Wu, Zihan Wang, Shuangyu Xie,
+                Kaiyuan Chen, Yuxin Chen, Thomas Tian, Boris Ivanovic, Yi Ru Wang, Kolento Hou,
+                Yuxuan Kuang, Xiangtong Yao, Yi Xie, Jiahui Lei, Wentao Zhu, Yizhou Wang,
+                Mingsheng Long, Yueqi Duan, Mingyu Ding, Alois Knoll, Jan Peters, Danica Kragic,
+                Aude Billard, Robert Katzschmann, Dhruv Shah, Wojciech Matusik, Marco Pavone,
+                Abhishek Gupta, Dieter Fox, Masayoshi Tomizuka, Ken Goldberg, Jitendra Malik,
+                Zhaoshuo Li, C. Karen Liu, Jiajun Wu, Jianfei Yang, Shuran Song, Linxi “Jim” Fan,
+                Ming-Yu Liu, Pieter Abbeel, Jialong Wu, Fangfu Liu, <b>Jiangran Lyu</b><sup>&dagger;</sup>
+              </p>
+            </details>
+            <em>MirroS Technical Report</em>, 2026<br>
+            <a href="https://arxiv.org/abs/2612.04362" target="_blank" rel="noopener noreferrer">arXiv</a> /
+            <a href="https://embodiverse.github.io/" target="_blank" rel="noopener noreferrer">project page</a> /
+            <a href="https://github.com/MirroS-Lab/EmbodiVerse" target="_blank" rel="noopener noreferrer">code</a>
+            <p style="margin-bottom: 10px; margin-top: 10px">
+              EmbodiVerse evaluates foundation-model agents across 1,000 tasks and 143 embodiments, including under sensor and actuator faults.
+            </p>
+          </td>
+        </tr>
 
         <tr>
           <td style="padding: 20px; padding-bottom: 30px; width: 28%; vertical-align: middle">
@@ -582,7 +666,7 @@
           if (!tbody) return;
           const rows = Array.from(tbody.querySelectorAll(':scope > tr')).filter(row => row.querySelector('papertitle'));
           const sections = [
-            ['RSI Agents', ['AgentGarten:', 'Code as Worlds:', 'HarnessEval-W:', 'S-Space:']],
+            ['RSI Agents', ['EmbodiVerse:', 'AgentGarten:', 'Code as Worlds:', 'HarnessEval-W:', 'S-Space:']],
             ['World Action Models', ['Cosmos 3:', 'What Visual Representations Do World Action Models Need?', 'DualWAM:', 'WAM-TTT:', 'LDA-1B:', 'DyWA:']],
             ['Dexterity and Humanoid', ['Emerging Extrinsic Dexterity', 'Uni-PNP:', 'BiDexGrasp:', 'KPGrasp:', 'RoboHanger:', 'HumanoidNDM:', 'Track Any Motions under Any Disturbances']],
             ['Simulation', ['GIF:', 'ZETA:', 'RoboVerse:', 'ScissorBot:']],
@@ -592,7 +676,7 @@
           const filterBar = document.querySelector('#publication-filters');
           const titleOf = row => row.querySelector('papertitle').textContent.trim();
           const chronological = [
-            'AgentGarten:', 'Uni-PNP:', 'S-Space:', 'What Visual Representations Do World Action Models Need?', 'DualWAM:',
+            'EmbodiVerse:', 'AgentGarten:', 'Uni-PNP:', 'S-Space:', 'What Visual Representations Do World Action Models Need?', 'DualWAM:',
             'GIF:', 'ZETA:', 'HarnessEval-W:', 'Code as Worlds:', 'WAM-TTT:', 'Cosmos 3:',
             'HumanoidNDM:', 'KPGrasp:', 'LDA-1B:', 'Emerging Extrinsic Dexterity', 'BiDexGrasp:',
             'Track Any Motions under Any Disturbances', 'RoboVerse:', 'DyWA:', 'RoboHanger:', 'ScissorBot:',
